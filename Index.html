@@ -1,0 +1,120 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<title>Convite</title>
+
+<style>
+body {
+  margin: 0;
+  height: 100vh;
+  display: flex;
+  justify-content: center;
+  align-items: center;
+  background: #f2f2f2;
+  font-family: sans-serif;
+}
+
+/* Container */
+.container {
+  position: relative;
+  width: 250px;
+  text-align: center;
+}
+
+/* Imagem do envelope */
+.envelope {
+  width: 100%;
+  height:200px;
+  display: block;
+  background:red;
+}
+
+/* Triângulo (tampa) */
+.botao {
+  width: 0;
+  height: 0;
+  border-left: 125px solid transparent;
+  border-right: 125px solid transparent;
+  border-top: 100px solid #e74c3c;
+
+  position: absolute;
+  top: 0;
+  left: 0;
+  cursor: pointer;
+
+  transform-origin: top;
+  transition: transform 0.6s ease;
+
+  filter: drop-shadow(0 5px 8px rgba(0,0,0,0.3));
+}
+
+/* Texto */
+.botao span {
+  position: absolute;
+  top: -70px;
+  left: -50px;
+  width: 100px;
+  text-align: center;
+  color: white;
+  font-weight: bold;
+}
+
+/* Animação abrir */
+.botao.abrir {
+  transform: rotateX(180deg);
+}
+
+/* Mensagem */
+.mensagem {
+  max-height: 0;
+  overflow: hidden;
+  background: white;
+  margin-top: 10px;
+  border-radius: 15px;
+  padding: 0 15px;
+  transition: all 0.5s ease;
+
+  box-shadow: 0 10px 20px rgba(0,0,0,0.2);
+}
+
+/* Abrir mensagem */
+.mensagem.abrir {
+  max-height: 300px;
+  padding: 15px;
+}
+</style>
+
+</head>
+<body>
+
+<div class="container">
+
+  <!-- Envelope -->
+  <div class="envelope">
+
+  <!-- Tampa -->
+  <div class="botao" onclick="abrir()">
+    <span>CLIQUE</span>
+  </div>
+
+  <!-- Mensagem -->
+  <div id="msg" class="mensagem">
+    <h2>🎉 Convite</h2>
+    <p>EBD Amanhã as 9h,você não pode perder 
+   &#x1F4DA</p>
+    <p>📅19/04</p>
+    <p>📍Te aguardo  no anexo ao lado da Igreja </p>
+  </div>
+
+</div>
+</div>
+<script>
+function abrir() {
+  document.querySelector(".botao").classList.toggle("abrir");
+  document.getElementById("msg").classList.toggle("abrir");
+}
+</script>
+
+</body>
+</html>
